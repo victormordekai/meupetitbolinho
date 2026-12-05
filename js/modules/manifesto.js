@@ -5,7 +5,8 @@
    que deslizam em sentidos alternados (fonte: js/data/cardapio.js).
    Frente: frases do manifesto (ou depoimentos reais), trocando
    a cada 6 s, com indicadores clicáveis. Pausa ao passar o mouse,
-   ao focar e quando a aba não está visível.
+   ao focar e quando a aba não está visível. Com movimento reduzido
+   ou no modo de descrições (MPB.a11y), não troca sozinho.
 
    Para usar depoimentos reais, preencha `depoimentos` abaixo
    (com autorização das clientes).
@@ -86,7 +87,7 @@
   const parar = () => { clearInterval(timer); timer = null; };
   const iniciar = () => {
     parar();
-    if (frases.length > 1) timer = setInterval(() => mostrar((atual + 1) % frases.length), INTERVALO);
+    if (frases.length > 1 && MPB.a11y.autoplay) timer = setInterval(() => mostrar((atual + 1) % frases.length), INTERVALO);
   };
 
   dotsEl?.addEventListener('click', e => {
@@ -99,6 +100,7 @@
   caixa.addEventListener('focusin', parar);
   caixa.addEventListener('focusout', iniciar);
   document.addEventListener('visibilitychange', () => (document.hidden ? parar() : iniciar()));
+  document.addEventListener('mpb:a11y', iniciar);
 
   texto.textContent = frases[0].text;
   autor.textContent = frases[0].author;

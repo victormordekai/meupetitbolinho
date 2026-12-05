@@ -2,6 +2,8 @@
    MEU PETIT BOLINHO® · index.html (js/pages/home.js)
    Linhas do cardápio e guia "como escolher", gerados a partir
    de js/data/cardapio.js (mesma fonte do cardapio.html).
+   A foto de cada linha tem alt vazio (o nome da linha já está no card)
+   e data-descricao para o modo de descrições (js/core/acessibilidade.js).
    ========================================================= */
 
 (() => {
@@ -25,7 +27,7 @@
     return `
       <a class="linha-card" href="${url(PAGES.cardapio)}#linha=${l.id}" style="--linha:${l.cor}">
         ${foto
-          ? `<img src="${url(`assets/shop/${foto}.jpg`)}" alt="" loading="lazy" decoding="async">`
+          ? `<img src="${url(`assets/shop/${foto}.jpg`)}" alt="" data-descricao="${esc(MPB.descricaoFoto(foto, l.nome))}" loading="lazy" decoding="async">`
           : `<div class="linha-card__illus" aria-hidden="true">
                <svg viewBox="0 0 120 120"><path d="M24 70h72v26a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#fff" stroke="currentColor" stroke-width="2.4"/><path d="M24 70c6 7 12 7 18 0s12-7 18 0 12 7 18 0 12-7 18 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M30 54h60v16H30z" fill="#fff" stroke="currentColor" stroke-width="2.4"/><circle cx="52" cy="44" r="6" fill="#e9a7a0" stroke="currentColor" stroke-width="2"/><circle cx="68" cy="44" r="6" fill="#e9a7a0" stroke="currentColor" stroke-width="2"/></svg>
              </div>`}

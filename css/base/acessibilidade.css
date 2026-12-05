@@ -1,0 +1,91 @@
+/* =========================================================
+   MEU PETIT BOLINHO® · acessibilidade (css/base/acessibilidade.css)
+   Carregar por último, depois do CSS da página.
+   As classes no <html> vêm de js/core/acessibilidade.js.
+   ========================================================= */
+
+/* ---------- movimento reduzido ----------
+   A media query vale mesmo antes do JavaScript carregar. */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  /* fotos e cards ficam parados: sem zoom, sem subir no hover */
+  .hero-image,
+  .hero-image.active,
+  .mpb-card:hover,
+  .linha-card:hover,
+  .mpb-card:hover .mpb-card__media img { transform: none !important; }
+
+  /* mosaico do manifesto parado no início */
+  .mosaic__row { animation: none !important; }
+}
+
+/* ---------- descrições de imagem ---------- */
+
+/* fora do modo de descrições, o texto não aparece nem é lido */
+.a11y-desc { display: none; }
+
+.a11y-descricoes .a11y-desc {
+  display: block;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 2px dashed currentColor;
+  border-radius: var(--radius-md, 12px);
+  background: var(--background, #fff8f2);
+  color: var(--text, #4a2a1e);
+  font-family: var(--font-body, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* as fotos dão lugar às descrições */
+.a11y-descricoes img[data-descricao] { display: none !important; }
+
+/* miniaturas e fundos decorativos saem: não têm informação própria */
+.a11y-descricoes .mosaic,
+.a11y-descricoes .hero-carousel,
+.a11y-descricoes .hero-overlay,
+.a11y-descricoes .hero-dots,
+.a11y-descricoes .sel__item img { display: none !important; }
+
+/* abertura: fundo liso e a descrição da foto em destaque */
+.a11y-descricoes .hero {
+  flex-direction: column;
+  min-height: auto;
+  padding: 140px 0 80px;
+  background: var(--cacau-escuro, #5e2812);
+}
+.a11y-descricoes .hero-desc {
+  position: relative;
+  z-index: 5;
+  width: min(92%, 780px);
+  margin: 1.5rem auto 0;
+}
+.a11y-descricoes .hero-content .hero-in { opacity: 1; transform: none; }
+
+/* molduras de foto passam a acompanhar a altura do texto */
+.a11y-descricoes .mpb-card__media,
+.a11y-descricoes .ficha-media { aspect-ratio: auto; min-height: 0; background: none; }
+.a11y-descricoes .mpb-card__media .a11y-desc { margin: 12px 12px 0; }
+.a11y-descricoes .ficha-media { padding: 16px; gap: 12px; align-content: start; }
+.a11y-descricoes .linha-card .a11y-desc { margin: 12px 12px 0; }
+.a11y-descricoes .mpb-card__selo { position: static; display: inline-block; margin: 12px 12px 0; }
+
+/* alto contraste do Windows: as cores do sistema mandam */
+@media (forced-colors: active) {
+  .a11y-descricoes .a11y-desc { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  .a11y-descricoes .hero { background: Canvas; }
+}

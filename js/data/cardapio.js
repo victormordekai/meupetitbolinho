@@ -185,3 +185,32 @@ MPB.PREFERENCIAS = Object.freeze([
   { id: 'castanhas', nome: 'Castanhas' },
   { id: 'decoravel', nome: 'Aceita decoração em buttercream' }
 ]);
+
+/* Descrição de cada foto (chave = nome do arquivo em assets/shop/).
+   Vira o texto alternativo lido pelo leitor de tela e o
+   [DESCRIÇÃO DE IMAGEM: …] do modo de descrições (js/core/acessibilidade.js).
+   Foto nova: acrescente a descrição aqui, dizendo o que se vê na foto. */
+MPB.DESCRICOES_FOTOS = Object.freeze({
+  'douce-rouge': 'Bolo decorado em estilo vintage, de cobertura clara com bordas confeitadas em rosa, guirlanda azul com laços e pequenas cerejas, sobre base com o logotipo Meu Petit Bolinho.',
+  'primavera': 'Bolo montado no acetato transparente, com camadas de massa e creme branco à mostra, morangos e mirtilos no topo e laço de fita dourada.',
+  'martha-rocha': 'Bolo de cobertura branca com rosetas de creme na borda e nozes picadas no topo, ao lado de uma xícara de chá.',
+  'trufado': 'Bolo de cobertura branca com rosetas de creme no topo e a base coberta de raspas de chocolate, sobre uma mesa de madeira.',
+  'chococaramel': 'Bolo alto de cobertura branca com rosetas de creme na borda superior e a parte de baixo coberta de crocante triturado.',
+  'citron': 'Bolo pequeno em estilo vintage, todo em creme amarelo-claro, com bordas e guirlandas confeitadas.',
+  'creme-com-morango': 'Bolo semi naked com camadas de massa e creme branco aparentes e morangos fatiados formando uma flor no topo.',
+  'pistache-rouge': 'Bolo pequeno coberto de creme verde-pistache com bordas confeitadas, diante de um arranjo de flores rosadas.',
+  'chocolat-intense': 'Bolo coberto de creme de chocolate liso, com rosetas de chocolate na borda superior, sobre um tecido rosa.',
+  'fraise-chocolat': 'Bolo semi naked com calda de chocolate escorrendo pelas laterais, morangos e raspas de chocolate no topo.',
+  'nutella-ferrero': 'Bolo coberto de ganache de chocolate, com bombons Ferrero Rocher no topo, ao lado de um pote de Nutella.',
+  'nutella-ferrero-2': 'Bolo de chocolate com bombons Ferrero Rocher no topo e uma fatia aberta mostrando as camadas de massa e recheio de chocolate.',
+  'caramelo-nozes': 'Bolo coberto de ganache de chocolate, com rosetas de chocolate e nozes na borda, ao lado de uma espátula de servir.',
+  'carinho': 'Bolinho individual de cobertura clara enfeitado com flores miúdas, dentro de uma caixa transparente com laço de fita dourada.',
+  'carinho-2': 'Bolinho individual com creme e morangos no topo e laço dourado, ao lado de uma caixa com doces de chocolate.',
+  'mini-eclair': 'Prato com mini carolinas cobertas de chocolate, algumas com raspas de chocolate e uma com nozes.',
+  'tarte-maca': 'Torta de maçã individual, vista de cima, com massa de bordas onduladas e recheio de maçã em cubos dourados.',
+  'cookies': 'Prato com cookies com pedaços de chocolate, ao lado de uma xícara laranja e de ramos verdes.',
+  'choux-cream': 'Carolinas douradas com casquinha craquelada, agrupadas num prato.'
+});
+
+/* descrição da foto, ou o nome do produto quando a foto ainda não tem descrição */
+MPB.descricaoFoto = (foto, nome) => MPB.DESCRICOES_FOTOS[foto] || `Foto de ${nome}.`;

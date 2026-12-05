@@ -21,7 +21,7 @@ O objetivo estrutural consiste em transformar a presença digital da marca em um
 
 # Estrutura do Projeto
 
-Versão atual: **V002.0.0 26.11** (exibida no footer; editar em `js/core/config.js`).
+Versão atual: **V002.2.0 26.12** (exibida no footer; editar em `js/core/config.js`).
 
 ```plaintext
 /meupetitbolinho
@@ -39,12 +39,13 @@ Versão atual: **V002.0.0 26.11** (exibida no footer; editar em `js/core/config.
 │   └── mpb-hud.js             <mpb-hud>     atalhos flutuantes (Instagram e Cardápio)
 │
 ├── css/
-│   ├── base/                  tokens.css · base.css · animations.css
+│   ├── base/                  tokens.css · base.css · animations.css · acessibilidade.css
 │   ├── components/            buttons · header · footer · cta · hud · guia · tamanhos
 │   └── pages/                 home.css · cardapio.css
 │
 ├── js/
 │   ├── core/config.js         marca, contatos, navegação, regras, versão (fonte única)
+│   ├── core/acessibilidade.js segue as opções de acessibilidade do aparelho
 │   ├── data/cardapio.js       Cardápio 2026: linhas, tamanhos, produtos, adicionais
 │   ├── modules/               hero-carousel · faq · manifesto
 │   └── pages/                 home.js · cardapio.js
@@ -285,3 +286,20 @@ Estruturação institucional, direção estratégica e arquitetura digital desen
 * arquitetura front-end;
 * transformação digital;
 * modelagem de escalabilidade.
+
+---
+
+# Acessibilidade (V002.2.0)
+
+O site segue as opções de acessibilidade do celular ou do computador. Não há botão na página.
+
+| Opção do aparelho | O que muda |
+|---|---|
+| Reduzir movimento (iOS/macOS), Remover animações (Android), Efeitos de animação desligado (Windows) | Sem animações nem zoom; a abertura e o manifesto não trocam sozinhos; rolagem sem animação |
+| Aumentar contraste (iOS/macOS), Contraste ou Alto contraste (Windows) | As fotos dão lugar a **[DESCRIÇÃO DE IMAGEM: …]** |
+| Leitor de tela (VoiceOver, TalkBack, NVDA) | Lê a descrição de cada foto e, no cardápio, a explicação do menu e a pergunta **"Você quer encomendar esse?"** antes do botão de cada produto |
+
+- As consultas ficam em `MPB.A11Y` (`js/core/config.js`).
+- Descrições das fotos do cardápio: `MPB.DESCRICOES_FOTOS` (`js/data/cardapio.js`). Foto nova pede descrição nova.
+- Descrições da abertura e da fundadora: atributo `data-descricao` no `index.html`.
+- O navegador não informa se há leitor de tela ativo. Por isso, o leitor sempre recebe as descrições pelo texto alternativo, e o texto visível de descrição depende da opção de contraste.
