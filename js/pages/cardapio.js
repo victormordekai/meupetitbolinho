@@ -3,7 +3,9 @@
    Catálogo com filtros (linha, tamanho, faixa de preço,
    preferências, busca e ordem), ficha do produto e
    seleção enviada pelo WhatsApp.
-   Depende de: js/core/config.js, js/data/cardapio.js
+   Leitor de tela: antes do botão de cada produto, a pergunta
+   "Você quer encomendar esse?" (texto .sr-only, só para leitura).
+   Depende de: js/core/config.js, js/core/acessibilidade.js, js/data/cardapio.js
    ========================================================= */
 
 (() => {
@@ -113,9 +115,19 @@
     </svg>`;
   }
 
+  /* foto com descrição: alt para o leitor de tela e data-descricao para o modo de descrições */
+  function foto(nome, p, extra = '') {
+    const d = esc(MPB.descricaoFoto(nome, p.nome));
+    return `<img src="${fotoSrc(nome)}" alt="${d}" data-descricao="${d}"${extra}>`;
+  }
+
+  /* pergunta só para o leitor de tela, ligada ao botão de adicionar */
+  const pergunta = (p, id) =>
+    `<span class="sr-only" id="${id}">Você quer encomendar esse? O botão a seguir coloca ${esc(p.nome)} na sua encomenda.</span>`;
+
   function midia(p) {
     return p.foto
-      ? `<img src="${fotoSrc(p.foto)}" alt="${esc(p.nome)}" loading="lazy" decoding="async">`
+      ? foto(p.foto, p, ' loading="lazy" decoding="async"')
       : `<div class="card-placeholder">${ilustracao(p.linha)}<span>foto em breve</span></div>`;
   }
 
@@ -135,7 +147,8 @@
           <p>${esc(p.descricao)}</p>
           <div class="mpb-card__foot">
             <span class="mpb-card__price">${precoTexto(p, state.tamanho)}</span>
-            <button type="button" class="mpb-add" data-add="${p.id}" ${v == null ? 'disabled' : ''}
+            ${pergunta(p, `quer-${p.id}`)}
+            <button type="button" class="mpb-add" data-add="${p.id}" ${v == null ? 'disabled' : ''} aria-describedby="quer-${p.id}"
               aria-pressed="${sel}" aria-label="${sel ? 'Remover' : 'Adicionar'} ${esc(p.nome)} ${porTamanho(p) ? 'tamanho ' + state.tamanho : ''} ${sel ? 'da' : 'à'} seleção">${sel ? '✓' : '+'}</button>
           </div>
         </div>
@@ -196,7 +209,7 @@
 
     return `
       <div class="ficha-media" style="--linha:${l.cor}">
-        ${fotos.length ? fotos.map((f, i) => `<img src="${fotoSrc(f)}" alt="${esc(p.nome)}${fotos.length > 1 ? ` (${i + 1})` : ''}">`).join('') : `<div class="card-placeholder">${ilustracao(p.linha)}<span>foto em breve</span></div>`}
+        ${fotos.length ? fotos.map(f => foto(f, p)).join('') : `<div class="card-placeholder">${ilustracao(p.linha)}<span>foto em breve</span></div>`}
       </div>
       <div class="ficha-info">
         <span class="mpb-card__linha">${esc(l.nome)}${p.selo ? ` · <em>${esc(p.selo)}</em>` : ''}</span>
@@ -205,6 +218,9 @@
         <p>${esc(p.descricao)}</p>
         ${p.cobertura ? `<p><b>Cobertura:</b> ${esc(p.cobertura)}</p>` : ''}
         ${p.nota ? `<p class="ficha-nota">${esc(p.nota)}</p>` : ''}
+        <p class="sr-only">Você quer encomendar esse? ${porTamanho(p)
+          ? 'Na tabela a seguir, cada tamanho tem um botão para colocá-lo na sua encomenda.'
+          : 'O botão a seguir coloca o produto na sua encomenda.'}</p>
         ${linhasTam}
         <p class="ficha-obs">Encomendas com no mínimo ${REGRAS.antecedenciaDias} dias de antecedência e sinal de ${REGRAS.sinalPercentual}%.</p>
       </div>`;
@@ -249,7 +265,7 @@
     const g = e.target.closest('[data-guia-linha]');
     if (g) {
       atualizar({ linha: g.dataset.guiaLinha });
-      $('#catalogo').scrollIntoView({ behavior: 'smooth' });
+      MPB.a11y.rolar($('#catalogo'));
     }
   });
 
@@ -308,6 +324,7 @@
     /* ---------- painel ---------- */
     const root = document.createElement('div');
     root.innerHTML = `
+      <p class="sr-only" role="status" data-sel-aviso></p>
       <button type="button" class="sel-fab" data-sel-abrir aria-haspopup="dialog">
         <span>Minha encomenda</span><strong data-sel-count>0</strong>
       </button>
@@ -484,7 +501,12 @@
       tem: (id, tam) => itens.has(chave(id, tam)),
       alternar(id, tam) {
         const k = chave(id, tam);
-        set(k, itens.has(k) ? 0 : 1);
+        const entrou = !itens.has(k);
+        set(k, entrou ? 1 : 0);
+        /* aviso para o leitor de tela */
+        q('[data-sel-aviso]').textContent = `${BY_ID[id].nome}${tam ? `, tamanho ${tam},` : ''} ${entrou
+          ? 'entrou na sua encomenda. Para concluir, abra Minha encomenda.'
+          : 'saiu da sua encomenda.'}`;
         const fab = q('.sel-fab');
         fab.classList.remove('pulse'); void fab.offsetWidth; fab.classList.add('pulse');
       },

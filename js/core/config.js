@@ -20,7 +20,7 @@ MPB.SITE = Object.freeze({
   nome: 'Meu Petit Bolinho®',
   /* Versão exibida no footer: V<maior><ordem>.<menor>.<correção> <ano>.<mês>
      Atualize a cada publicação; o footer de todas as páginas lê daqui. */
-  versao: 'V002.1.1 26.11',
+  versao: 'V002.2.0 26.12',
   copy: '© Meu Petit Bolinho® — Todos os direitos reservados',
   cidade: 'Curitiba • PR',
   logo: 'assets/logos/logo-light.png',
@@ -57,6 +57,20 @@ MPB.REGRAS = Object.freeze({
   antecedenciaDias: 5,
   sinalPercentual: 50,
   pagamento: ['Cartão de crédito ou débito', 'Dinheiro', 'Pix']
+});
+
+/* Acessibilidade (lida por js/core/acessibilidade.js).
+   O site segue as opções de acessibilidade do celular ou do computador;
+   não há botão na página.
+   - movimento: "Reduzir movimento" (iOS/macOS), "Remover animações" (Android),
+     "Efeitos de animação" desligado (Windows).
+   - descricoes: quando as fotos viram [DESCRIÇÃO DE IMAGEM: …]. Padrão:
+     "Aumentar contraste" (iOS/macOS) ou Contraste/Alto contraste (Windows).
+     Leitores de tela (VoiceOver, TalkBack, NVDA) leem as descrições sempre,
+     pelo texto alternativo das fotos: o navegador não informa se há leitor ativo. */
+MPB.A11Y = Object.freeze({
+  movimento: '(prefers-reduced-motion: reduce)',
+  descricoes: '(prefers-contrast: more), (forced-colors: active)'
 });
 
 /* wa.me com mensagem pronta */

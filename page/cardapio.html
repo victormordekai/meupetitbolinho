@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="../css/components/guia.css">
   <link rel="stylesheet" href="../css/components/tamanhos.css">
   <link rel="stylesheet" href="../css/pages/cardapio.css">
+  <link rel="stylesheet" href="../css/base/acessibilidade.css">
 </head>
 
 <body id="top" class="page-cardapio">
@@ -91,6 +92,12 @@
             <input type="search" placeholder="Buscar: morango, pistache, nozes…" data-busca>
           </label>
         </header>
+
+        <!-- explicação do cardápio só para leitor de tela -->
+        <div class="sr-only">
+          <p>Como funciona o cardápio: primeiro, se quiser, filtre por linha, tamanho, preço e preferências. Depois vem a lista de produtos. Cada produto traz o nome, a descrição, a foto descrita e o preço.</p>
+          <p>No fim de cada produto, a pergunta: você quer encomendar esse? O botão logo depois coloca o produto na sua encomenda. Para concluir, abra o botão Minha encomenda, escolha a data da celebração e envie pelo WhatsApp.</p>
+        </div>
 
         <div class="filtros">
           <div class="filtros__row">
@@ -183,6 +190,7 @@
 
   <!-- JS: configuração → componentes (composer) → dados → módulos → página -->
   <script src="../js/core/config.js"></script>
+  <script src="../js/core/acessibilidade.js"></script>
   <script src="../composer/mpb-header.js"></script>
   <script src="../composer/mpb-cta.js"></script>
   <script src="../composer/mpb-footer.js"></script>

@@ -163,6 +163,7 @@
   <link rel="stylesheet" href="css/components/guia.css">
   <link rel="stylesheet" href="css/components/tamanhos.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/base/acessibilidade.css">
 
   <!-- Dados estruturados (Google) -->
   <script type="application/ld+json">
@@ -210,16 +211,16 @@
     <section class="hero" aria-roledescription="carrossel" aria-label="Fotos da confeitaria">
 
       <div class="hero-carousel" aria-hidden="true">
-      <div class="hero-image active" style="background-image: url('assets/banners/hero-1.jpg');"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-2.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-3.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-4.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-5.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-6.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-7.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-8.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-9.jpg"></div>
-      <div class="hero-image" data-bg="assets/banners/hero-10.jpg"></div>
+      <div class="hero-image active" style="background-image: url('assets/banners/hero-1.jpg');" data-descricao="Bolo de cobertura creme decorado com pequenas flores coloridas, com um pedaço cortado que mostra as camadas e uma fatia ao fundo."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-2.jpg" data-descricao="Bolo de cobertura de chocolate ao leite com cerejas frescas e lascas de chocolate no topo."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-3.jpg" data-descricao="Bolinho decorado com flores coloridas dentro de uma caixa transparente, com laço de fita laranja e o adesivo da Meu Petit Bolinho."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-4.jpg" data-descricao="Detalhe de uma cobertura creme pintada com flores azuis e folhas verdes."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-5.jpg" data-descricao="Topo de um bolo creme visto de cima, com guirlanda de folhas, flores rosadas e uvas pintadas na borda."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-6.jpg" data-descricao="Bolo semi naked com calda de chocolate escorrendo, morangos e raspas de chocolate no topo."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-7.jpg" data-descricao="Bolo coberto de creme verde-claro com flores pintadas em rosa e branco, visto de cima, ao lado de xícaras e de meio limão."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-8.jpg" data-descricao="Tortinhas de maçã com recheio em cubos dourados e canela, vistas de perto."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-9.jpg" data-descricao="Bolo pequeno rosado decorado no topo com flores de creme amarelo-claro e folhas verdes."></div>
+      <div class="hero-image" data-bg="assets/banners/hero-10.jpg" data-descricao="Fatia de torta de maçã polvilhada com açúcar, num prato branco com estampa azul."></div>
       </div>
 
       <div class="hero-overlay"></div>
@@ -256,7 +257,7 @@
       <div class="container institutional-grid">
 
         <div class="institutional-image">
-          <img src="assets/img/fundadora.jpg" alt="Fundadora Meu Petit Bolinho" loading="lazy" decoding="async" />
+          <img src="assets/img/fundadora.jpg" alt="Fundadora da Meu Petit Bolinho, sorridente e de braços cruzados, com dólmã rosa e faixa amarela no cabelo, numa cozinha clara." data-descricao="Fundadora da Meu Petit Bolinho, sorridente e de braços cruzados, com dólmã rosa e faixa amarela no cabelo, numa cozinha clara." loading="lazy" decoding="async" />
         </div>
 
         <div class="institutional-content">
@@ -545,6 +546,7 @@
 
   <!-- JS: configuração → componentes (composer) → dados → módulos → página -->
   <script src="js/core/config.js"></script>
+  <script src="js/core/acessibilidade.js"></script>
   <script src="composer/mpb-header.js"></script>
   <script src="composer/mpb-cta.js"></script>
   <script src="composer/mpb-footer.js"></script>

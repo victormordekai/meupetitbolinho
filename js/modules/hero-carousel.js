@@ -5,7 +5,10 @@
    - indicadores clicáveis com barra de progresso;
    - arrastar para o lado troca a foto (celular e mouse);
    - pausa quando a aba não está visível ou com o foco nos indicadores;
-   - com prefers-reduced-motion: sem zoom e troca mais lenta.
+   - com movimento reduzido ou no modo de descrições (MPB.a11y): não troca
+     sozinho; a pessoa troca pelos indicadores;
+   - modo de descrições: mostra [DESCRIÇÃO DE IMAGEM: …] da foto atual
+     (atributo data-descricao de cada .hero-image).
    ========================================================= */
 
 (() => {
@@ -16,9 +19,18 @@
   const dotsEl = hero.querySelector('[data-hero-dots]');
   if (!slides.length) return;
 
-  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INTERVALO = calmo ? 9000 : 6000;
+  const INTERVALO = 6000;
   hero.style.setProperty('--hero-intervalo', `${INTERVALO}ms`);
+
+  /* descrição da foto atual (visível só no modo de descrições) */
+  const descricao = document.createElement('p');
+  descricao.className = 'a11y-desc hero-desc';
+  descricao.setAttribute('aria-live', 'polite');
+  hero.querySelector('.hero-content')?.after(descricao);
+  const descrever = () => {
+    const texto = slides[atual].dataset.descricao;
+    descricao.textContent = texto ? `[DESCRIÇÃO DE IMAGEM: ${texto}]` : '';
+  };
 
   let atual = slides.findIndex(s => s.classList.contains('active'));
   if (atual < 0) atual = 0;
@@ -60,6 +72,7 @@
     atual = i;
     carregar(proximo(i));
     marcarDots();
+    descrever();
   }
 
   function parar() {
@@ -70,6 +83,7 @@
   function iniciar() {
     parar();
     if (slides.length < 2) return;
+    if (!MPB.a11y.autoplay) { hero.classList.add('is-paused'); return; }
     hero.classList.remove('is-paused');
     timer = setInterval(() => mostrar(proximo(atual)), INTERVALO);
   }
@@ -92,6 +106,7 @@
   dotsEl?.addEventListener('focusout', iniciar);
 
   document.addEventListener('visibilitychange', () => (document.hidden ? pausar() : iniciar()));
+  document.addEventListener('mpb:a11y', iniciar);
 
   /* arrastar: limiar de 45 px na horizontal, sem atrapalhar a rolagem vertical */
   let x0 = null;
@@ -114,6 +129,7 @@
   /* ---------- início ---------- */
   carregar(atual);
   marcarDots();
+  descrever();
   window.addEventListener('load', () => carregar(proximo(atual)));
   iniciar();
 })();
